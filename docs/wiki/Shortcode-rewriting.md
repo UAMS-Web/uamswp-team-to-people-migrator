@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 How **Shortcode Finder & Updater** finds Team Showcase shortcodes and rewrites them.
 
 ## Shortcodes renamed

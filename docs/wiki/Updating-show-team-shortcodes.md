@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 Pages and widgets that still use `[show-team...]` shortcodes show Team Showcase entries. This guide finds them and rewrites them to the People Showcase shortcodes, once every entry is migrated.
 
 1. **Finish the migration first.** The tool page should show `Posts still pending migration: 0`. Post IDs in `ids=""` and `exclude=""` are translated only for entries already migrated.

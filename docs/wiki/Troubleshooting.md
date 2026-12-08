@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [The tool page says both plugins must be active](#the-tool-page-says-both-plugins-must-be-active)
