@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 After a migration run, a few values on the new People Showcase entries are generated or copied without a direct equivalent, and each one is named in the **Notes / Warnings** column of the results table. This guide covers what to review.
 
 1. **Check the sort text.** People Showcase sorts by `_pssorttext`, which Team Showcase does not have. The tool generates it from the title as `Last, First`, taking the last word of the title as the last name. Every row warns about it. Fix any entry whose title ends in a suffix or a credential: a title like `Jane Doe MD` becomes `MD, Jane Doe`.

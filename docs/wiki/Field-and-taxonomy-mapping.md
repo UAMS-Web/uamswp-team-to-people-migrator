@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 What each part of a Team Showcase entry becomes on the People Showcase entry the tool creates. The tool page shows the field table under **Field mapping reference**.
 
 ## Post fields

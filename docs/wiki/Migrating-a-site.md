@@ -1,5 +1,3 @@
-Written against v1.3.1.
-
 At the end of this walkthrough, every Team Showcase entry on the site has a matching People Showcase entry, and the site's `[show-team...]` shortcodes point at People Showcase.
 
 **Note:** the tool only creates People Showcase entries. It never edits, unpublishes or deletes a Team Showcase entry, so the old entries stay where they are until you remove them yourself.
