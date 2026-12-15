@@ -789,6 +789,9 @@ function uamswp_t2p_update_shortcode_locations(): array
  */
 function uamswp_t2p_posted_text(string $key): string
 {
+    // The callers verify the form's nonce before acting on what this returns, and the value is
+    // sanitized below once it is known to be a string, which the sniff cannot follow.
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
     $value = isset($_POST[$key]) ? wp_unslash($_POST[$key]) : '';
 
     return is_string($value) ? sanitize_text_field($value) : '';
@@ -852,6 +855,8 @@ function uamswp_t2p_render_admin_page(): void
                 printf(
                     /* translators: %d: batch size */
                     esc_html__('(processed in batches of %d - run again after each batch completes)', 'uamswp-t2p'),
+                    // An integer constant, formatted by %d, so there is nothing to escape.
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     UAMSWP_T2P_BATCH_SIZE
                 );
 			    ?>
