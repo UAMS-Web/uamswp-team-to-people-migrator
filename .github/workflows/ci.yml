@@ -5,7 +5,7 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
 # carry a copy that drifts. The call switches on the three jobs a plugin runs
-# (`floor-lint`, `download-archive`, `phpcs`), runs on Linux only, runs mutation testing (the plugin file
+# (`floor-lint`, `download-archive`, `phpcs`), runs the unit tests on Linux, Windows and macOS, runs mutation testing (the plugin file
 # when a pull request changes it, everything on `schedule` and `workflow_dispatch`), and runs the plugin's unit suite as `composer test:unit`.
 # `phpcs` runs `composer test:phpcs`, the WordPressCS security sniffs `phpcs.xml.dist` enables.
 # The chain's own header lists every input and its default.
@@ -48,7 +48,9 @@ jobs:
     # only when the pin moves.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       # The plugin is one file, so the chain's default `src` does not exist here.
       mutate-paths: uamswp-team-to-people-migrator.php
       mutate-ignore-paths: uamswp-team-to-people-migrator.php tests
